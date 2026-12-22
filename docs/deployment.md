@@ -31,8 +31,10 @@ uses session mode.
 ## Status
 
 The app is not deployed. The GitHub Actions deploy workflow and its repository
-secrets were removed on 2026-12-22, so pushing to `main` only runs CI
-(`.github/workflows/ci.yml`). The setup below is kept for reference: to bring
+secrets were removed on 2026-12-22, together with the Cloudflare Worker, the
+Hyperdrive configuration and the hosted Supabase project, so pushing to `main`
+only runs CI (`.github/workflows/ci.yml`) and local development uses the local
+Supabase stack. The setup below is kept for reference: to bring
 the app back, follow it and deploy by hand with `bun run worker:deploy`.
 
 ## One-time setup
