@@ -1,6 +1,6 @@
 # Deployment
 
-The web app ships as a Cloudflare Worker with static assets, and the API runs in
+The web app was built to ship as a Cloudflare Worker with static assets, and the API runs in
 the same Worker. The database is Supabase Postgres reached through Hyperdrive.
 
 ## Why Hyperdrive
@@ -28,36 +28,12 @@ project pool and answers every API call with
 transaction pooler for local scripts and tests; only the Hyperdrive configuration
 uses session mode.
 
-## Continuous deployment
+## Status
 
-`.github/workflows/deploy.yml` typechecks, tests, builds and deploys on every push
-to `main`, using a Cloudflare API token stored as a repository secret:
-
-| Secret                  | Value                                    |
-| ----------------------- | ---------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`  | API token with **Workers Scripts: Edit** |
-| `CLOUDFLARE_ACCOUNT_ID` | `e9bdd743b2850bff64fb314caa934574`        |
-
-Create the token at <https://dash.cloudflare.com/profile/api-tokens> → *Create
-Token* → *Edit Cloudflare Workers* template, scoped to the account above, then:
-
-```sh
-gh secret set CLOUDFLARE_API_TOKEN --repo burakboduroglu/social-web
-gh secret set CLOUDFLARE_ACCOUNT_ID --repo burakboduroglu/social-web
-```
-
-Worker secrets and the Hyperdrive binding live in Cloudflare, not in the repo, and
-each deploy preserves them. Do not add them to GitHub.
-
-`.github/workflows/ci.yml` runs the same checks on pull requests without deploying.
-`bun run worker:deploy` still deploys from a workstation and bypasses both; use it
-only for the first deploy or an emergency.
-
-Cloudflare Workers Builds is an alternative to the token: connect the repository
-under **Settings → Builds**, set the build command to `bun run build` and the deploy
-command to `bunx wrangler deploy`, and pin the build variable `BUN_VERSION=1.4.4`
-(the build image default can lag behind the lockfile version). Use one mechanism,
-not both, or every push deploys twice.
+The app is not deployed. The GitHub Actions deploy workflow and its repository
+secrets were removed on 2026-12-22, so pushing to `main` only runs CI
+(`.github/workflows/ci.yml`). The setup below is kept for reference: to bring
+the app back, follow it and deploy by hand with `bun run worker:deploy`.
 
 ## One-time setup
 

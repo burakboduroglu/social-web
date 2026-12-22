@@ -12,7 +12,7 @@ Invite-only social app: React 19 + TanStack Router in `src/`, Bun API in `server
 - Live DB/RLS check: `bun run db:check`
 - Create invite: `bun run db:invite [days] [uses]`
 - Build: `bun run build`
-- Deploy: push to `main`; GitHub Actions runs `.github/workflows/deploy.yml` (see `docs/deployment.md`). Manual fallback: `bun run worker:deploy`
+- Deploy: none. The app is not deployed and nothing deploys on push (removed 2026-12-22). `bun run worker:deploy` still works by hand if it is brought back (see `docs/deployment.md`).
 
 ## Rules
 
