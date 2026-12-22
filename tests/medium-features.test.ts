@@ -11,7 +11,6 @@ const engine = new PGlite(), db = drizzle(engine);
 const alice = "11111111-1111-4111-8111-111111111111";
 const bob = "22222222-2222-4222-8222-222222222222";
 const carol = "33333333-3333-4333-8333-333333333333";
-const missing = "99999999-9999-4999-8999-999999999999";
 const call = (userId: string, method: string, path: string, body = {}) => db.transaction(async tx => {
   await applyUserContext(tx, userId);
   return dispatch(tx as unknown as Transaction, userId, method, new URL(`http://localhost/api${path}`), body, "https://test.supabase.co");
@@ -121,7 +120,7 @@ test("Private preferences persist with functional URL precedence and SQL choice 
 
 test("Creator analytics count only persisted owned originals and real engagement",async()=>{
  const empty=await call(alice,"GET","/analytics") as CreatorAnalytics;expect(empty).toMatchObject({postCount:0,likesReceived:0,repliesReceived:0,repostsReceived:0,followerCount:0});
- const post=await call(alice,"POST","/threads",{text:"Owned"}) as {id:string};const unrelated=await call(bob,"POST","/threads",{text:"Foreign"}) as {id:string};await call(bob,"POST","/threads",{text:"Reply",parentId:post.id});
+ const post=await call(alice,"POST","/threads",{text:"Owned"}) as {id:string};await call(bob,"POST","/threads",{text:"Foreign"}) as {id:string};await call(bob,"POST","/threads",{text:"Reply",parentId:post.id});
  await call(bob,"POST",`/threads/${post.id}/like`,{});await call(bob,"PUT",`/threads/${post.id}/repost`,{});await call(bob,"PUT",`/profiles/${alice}/follow`,{});
  expect(await call(alice,"GET","/analytics")).toMatchObject({postCount:1,likesReceived:1,repliesReceived:1,repostsReceived:1,followerCount:1});
  expect(await call(bob,"GET","/analytics")).toMatchObject({postCount:1,likesReceived:0,repliesReceived:0,repostsReceived:0,followerCount:0});

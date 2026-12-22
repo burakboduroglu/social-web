@@ -7,7 +7,6 @@ import { Link, useRouter, useSearch, useNavigate, useRouterState } from "@tansta
 import { api } from "./lib/api";
 import type { Me, Post, CommunitySummary, TimelineEntry } from "../shared/types";
 import { Button } from "./components/ui/button";
-import { Input } from "./components/ui/input";
 import { Textarea } from "./components/ui/textarea";
 import { StatePanel } from "./components/page-state";
 import { EmojiPicker } from "./components/emoji-picker";
@@ -117,12 +116,12 @@ export function Composer({ communities = [], communityId, parentId, requestedJob
       const path = event.composedPath();
       if (!path.includes(pickerPanel.current as EventTarget) && !path.includes(pickerControls.current as EventTarget)) closePicker();
     };
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { event.preventDefault(); closePicker(); } };
+    const onEscape = (event: KeyboardEvent) => { if (event.key === "Escape") { event.preventDefault(); closePicker(); } };
     const otherPicker = (event: Event) => { if ((event as CustomEvent<string>).detail !== pickerId) closePicker(false); };
     document.addEventListener("pointerdown", outside);
-    document.addEventListener("keydown", escape, true);
+    document.addEventListener("keydown", onEscape, true);
     window.addEventListener("composer-picker-open", otherPicker);
-    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape, true); window.removeEventListener("composer-picker-open", otherPicker); };
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", onEscape, true); window.removeEventListener("composer-picker-open", otherPicker); };
   }, [picker, pickerId]);
   useEffect(() => {
     const close = (event: PointerEvent) => { if (targetMenu.current && !targetMenu.current.contains(event.target as Node)) { targetMenu.current.open = false; setTargetOpen(false); setTargetQuery(""); } };
@@ -297,7 +296,7 @@ export function PostCard({ post, detail = false, repostActor }: { post: Post; de
           document.getElementById("thread-reply")?.scrollIntoView({ block: "center" });
           document.querySelector<HTMLTextAreaElement>("#thread-reply textarea")?.focus({ preventScroll: true });
         }}><Icon name="reply" size={19} /><span>{post.replyCount}</span></button> : <Link className="post-action reply-action" to={`/thread/${post.id}`} aria-label={`${post.replyCount} yanıt`}><Icon name="reply" size={19} /><span>{post.replyCount || ""}</span></Link>}
-        <button className="post-action like-action" aria-label={liked ? "Beğeniyi kaldır" : "Beğen"} aria-pressed={liked} disabled={liking} onClick={like}><Icon name={liked ? "heart-filled" : "heart-gray"} size={19} /><span>{detail ? likeCount : likeCount || ""}</span></button>
+        <button type="button" className="post-action like-action" aria-label={liked ? "Beğeniyi kaldır" : "Beğen"} aria-pressed={liked} disabled={liking} onClick={like}><Icon name={liked ? "heart-filled" : "heart-gray"} size={19} /><span>{detail ? likeCount : likeCount || ""}</span></button>
         {!post.parentId && (canRepost || post.reposted) && <RepostAction postId={post.id} reposted={post.reposted} repostCount={post.repostCount} serverSource={post} canRepost={canRepost} compact />}
         <ShareMenu postId={post.id} />
       </div>

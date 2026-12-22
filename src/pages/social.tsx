@@ -30,7 +30,6 @@ import {
   Composer,
   Empty,
   ErrorNotice,
-  Pagination,
   PostCard,
   PostList,
   useAction,
@@ -278,10 +277,10 @@ export function HomePage() {
     <section className="mx-auto flex w-full max-w-2xl flex-col">
       <h1 className="sr-only">Ana Sayfa</h1>
       <nav className="x-feed-tabs x-home-feed-tabs" aria-label="Akış seçimi">
-        <button className={feed === "all" || feed === "latest" ? "active" : ""} aria-pressed={feed === "all" || feed === "latest"} onClick={() => navigate({ to: "/", search: { feed: "all", page: 0 } as never, resetScroll: false })}>Senin için</button>
-        <button className={feed === "following" ? "active" : ""} aria-pressed={feed === "following"} onClick={() => navigate({ to: "/", search: { feed: "following", page: 0 } as never, resetScroll: false })}>Takip edilenler</button>
-        <button className={feed === "communities" ? "active" : ""} aria-pressed={feed === "communities"} onClick={() => navigate({ to: "/", search: { feed: "communities", page: 0 } as never, resetScroll: false })}>Toplulukların</button>
-        <button className="x-feed-refresh" aria-label="Akışı yenile" disabled={refreshing} onClick={refresh}><Icon name="refresh" size={20} /></button>
+        <button type="button" className={feed === "all" || feed === "latest" ? "active" : ""} aria-pressed={feed === "all" || feed === "latest"} onClick={() => navigate({ to: "/", search: { feed: "all", page: 0 } as never, resetScroll: false })}>Senin için</button>
+        <button type="button" className={feed === "following" ? "active" : ""} aria-pressed={feed === "following"} onClick={() => navigate({ to: "/", search: { feed: "following", page: 0 } as never, resetScroll: false })}>Takip edilenler</button>
+        <button type="button" className={feed === "communities" ? "active" : ""} aria-pressed={feed === "communities"} onClick={() => navigate({ to: "/", search: { feed: "communities", page: 0 } as never, resetScroll: false })}>Toplulukların</button>
+        <button type="button" className="x-feed-refresh" aria-label="Akışı yenile" disabled={refreshing} onClick={refresh}><Icon name="refresh" size={20} /></button>
       </nav>
       <Composer communities={me.communities} requestedJobId={(search as { shareJob?: string }).shareJob || undefined} />
       {"entries" in data ? <TimelineList data={data} following /> : <PostList {...data} />}

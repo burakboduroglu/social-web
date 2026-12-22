@@ -67,7 +67,7 @@ export function DiscussionsPage() {
 }
 
 export function DiscussionDetailPage() {
-  const { subject, entries } = useLoaderData({ strict: false }) as SubjectDetailData, { profile } = useMe(), router = useRouter(), search = useSearch({ strict: false }) as Search;
+  const { subject, entries } = useLoaderData({ strict: false }) as SubjectDetailData, { profile } = useMe(), router = useRouter();
   const [body, setBody] = useState(""), [busy, setBusy] = useState(false), [error, setError] = useState("");
   const locked = subject.status === "locked";
   async function run(action: () => Promise<unknown>, after?: () => void) {
