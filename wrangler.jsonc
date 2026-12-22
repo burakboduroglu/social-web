@@ -18,10 +18,11 @@
   },
   // Supabase's Postgres certificate is signed by a private CA that Workers
   // sockets cannot verify, so production connects through Hyperdrive.
+  // Replace the placeholder with the id from `wrangler hyperdrive create`.
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "7099e9adddb34d5f8423a7ba2ad2ec9e"
+      "id": "<hyperdrive-id>"
     }
   ]
 }

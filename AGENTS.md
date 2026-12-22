@@ -9,7 +9,7 @@ Invite-only social app: React 19 + TanStack Router in `src/`, Bun API in `server
 - Lint: `bun run lint` (Biome, lint only)
 - Tests: `bun test`
 - E2E smoke: `bun run test:e2e` (Playwright in `e2e/`, no Supabase needed)
-- Live DB/RLS check: `bun run db:check`
+- DB/RLS check against the database in `.env`: `bun run db:check` (the hosted project was deleted on 2026-12-22; point `.env` at local Supabase or a new project)
 - Create invite: `bun run db:invite [days] [uses]`
 - Build: `bun run build`
 - Deploy: none. The app is not deployed and nothing deploys on push (removed 2026-12-22). `bun run worker:deploy` still works by hand if it is brought back (see `docs/deployment.md`).
