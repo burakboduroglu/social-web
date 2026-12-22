@@ -1,0 +1,83 @@
+<!--
+  GitHub social preview card, 1280x640. The SVG is the source; regenerate the PNG with:
+    rsvg-convert -w 1280 -h 640 public/assets/social-preview.svg -o public/assets/social-preview.png
+  GitHub has no API for the social preview, so the PNG is uploaded by hand under
+  Settings > General > Social preview.
+-->
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2A1F52"/><stop offset="0.55" stop-color="#17102E"/><stop offset="1" stop-color="#0B0718"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="640" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8ABFF" stop-opacity="0.16"/><stop offset="1" stop-color="#B8ABFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="panelShadow" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="30" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- mark: public/assets/social-web-mark.svg, scaled to 96px with rounded corners -->
+  <g transform="translate(88, 96) scale(0.09375)">
+    <rect width="1024" height="1024" rx="232" fill="#17102E"/>
+    <path d="M296 870 V420 A216 216 0 0 1 728 420 V870 Z" fill="none" stroke="#EEEDF5" stroke-width="72" stroke-linejoin="round"/>
+    <circle cx="520" cy="540" r="132" fill="#B8ABFF"/>
+    <path d="M430 616 L392 716 L492 664 Z" fill="#B8ABFF"/>
+  </g>
+
+  <text x="88" y="292" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="80" font-weight="700" fill="#FFFFFF" letter-spacing="-2">social-web</text>
+
+  <text x="90" y="352" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="29" font-weight="500" fill="#E2DEF7">An invite-only place for conversations</text>
+  <text x="90" y="394" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="29" font-weight="500" fill="#A39AC9">and communities, built on Supabase.</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+     font-size="22" font-weight="600" fill="#E4E0FF">
+    <rect x="90" y="456" width="128" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#B8ABFF" stroke-opacity="0.4"/>
+    <text x="154" y="486" text-anchor="middle">React 19</text>
+    <rect x="234" y="456" width="84" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#B8ABFF" stroke-opacity="0.4"/>
+    <text x="276" y="486" text-anchor="middle">Bun</text>
+    <rect x="334" y="456" width="240" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#B8ABFF" stroke-opacity="0.4"/>
+    <text x="454" y="486" text-anchor="middle">Cloudflare Workers</text>
+    <rect x="590" y="456" width="82" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#B8ABFF" stroke-opacity="0.4"/>
+    <text x="631" y="486" text-anchor="middle">MIT</text>
+  </g>
+
+  <text x="90" y="566" font-family="SF Mono, Menlo, Consolas, monospace"
+        font-size="19" fill="#8177AA">github.com/burakboduroglu/social-web</text>
+
+  <!-- Simplified illustration of the sign-up card; strings and colours from
+       src/pages/auth.tsx and src/styles.css. -->
+  <g filter="url(#panelShadow)">
+    <rect x="730" y="64" width="462" height="520" rx="20" fill="#000000" stroke="#2F3336" stroke-width="1"/>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" fill="#E7E9EA">
+    <text x="766" y="114" font-size="13" font-weight="700" letter-spacing="1.5" fill="#1D9BF0">DAVETLİSİN</text>
+    <text x="766" y="150" font-size="28" font-weight="700">Hesabını oluştur</text>
+    <text x="766" y="178" font-size="15" fill="#8B9096">social-web'e yalnızca geçerli bir davet koduyla</text>
+    <text x="766" y="198" font-size="15" fill="#8B9096">katılabilirsin.</text>
+
+    <g font-size="15" font-weight="600">
+      <text x="766" y="232">Davet kodu</text>
+      <text x="766" y="312">E-posta</text>
+      <text x="766" y="392">Şifre</text>
+    </g>
+    <g fill="#000000" stroke="#2F3336" stroke-width="1.5">
+      <rect x="766" y="242" width="390" height="44" rx="6" stroke="#1D9BF0"/>
+      <rect x="766" y="322" width="390" height="44" rx="6"/>
+      <rect x="766" y="402" width="390" height="44" rx="6"/>
+    </g>
+    <rect x="780" y="253" width="2" height="22" fill="#E7E9EA"/>
+
+    <rect x="766" y="472" width="390" height="48" rx="24" fill="#EFF3F4"/>
+    <text x="961" y="502" text-anchor="middle" font-size="17" font-weight="700" fill="#0F1419">Davetle katıl</text>
+
+    <text x="961" y="558" text-anchor="middle" font-size="15" fill="#8B9096">Zaten hesabın var mı? <tspan fill="#1D9BF0">Giriş yap</tspan></text>
+  </g>
+</svg>

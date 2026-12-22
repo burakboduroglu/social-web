@@ -5,6 +5,7 @@ The social-web mark is an arched doorway with a speech bubble inside: a private 
 - `public/assets/social-web-mark.svg`: square 1024 x 1024 mark; used in the shared Brand component (corners rounded in CSS), the favicon and the README.
 - `public/assets/social-web-wordmark.svg`: optional horizontal lockup with a rounded plate. Its text uses system fonts; the application itself uses live text for accessible, responsive branding.
 - `src/brand.tsx`: shared accessible navigation brand for the auth screens and app sidebar.
+- `public/assets/social-preview.svg`: source of the 1280 x 640 GitHub social preview card; `social-preview.png` next to it is the render. Its sign-up panel is a simplified illustration of `src/pages/auth.tsx`. Re-render with `rsvg-convert -w 1280 -h 640 public/assets/social-preview.svg -o public/assets/social-preview.png`, then upload the PNG by hand under **Settings > General > Social preview** (GitHub has no API for it).
 
 The geometry was traced from a Gemini concept in the studio workspace. Exported project assets are stored in this repository and do not depend on the studio workspace at runtime.
 
