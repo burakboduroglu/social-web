@@ -1,15 +1,24 @@
 <div align="center">
 
-<img src="public/assets/social-web-mark.svg" alt="social-web logo" width="88">
+<img src="public/assets/social-web-mark.svg" alt="social-web logo" width="128">
 
 # social-web
 
 **An invite-only place for conversations and communities, built on Supabase.**
 
-[![License](https://img.shields.io/badge/license-MIT-000?style=flat-square)](LICENSE)
+[**Install →**](#install)
+
+[![CI](https://img.shields.io/github/actions/workflow/status/burakboduroglu/social-web/ci.yml?branch=main&label=ci&style=flat-square)](https://github.com/burakboduroglu/social-web/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/burakboduroglu/social-web?style=flat-square)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/burakboduroglu/social-web?style=flat-square)](https://github.com/burakboduroglu/social-web/commits)
+
 ![React](https://img.shields.io/badge/React-19-000?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-000?style=flat-square&logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-7-000?style=flat-square&logo=vite)
 ![Bun](https://img.shields.io/badge/Bun-runtime-000?style=flat-square&logo=bun)
 ![Supabase](https://img.shields.io/badge/Supabase-Auth%20%C2%B7%20Postgres%20%C2%B7%20Storage-000?style=flat-square&logo=supabase)
+![Drizzle](https://img.shields.io/badge/Drizzle-ORM-000?style=flat-square&logo=drizzle)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-000?style=flat-square&logo=tailwindcss)
 ![Invite only](https://img.shields.io/badge/sign--up-invite_only-000?style=flat-square)
 
 </div>
@@ -48,27 +57,27 @@ temporary service limits.
 
 ## Highlights
 
-| | Feature | How it works |
-| --- | --- | --- |
-| 🔒 | **Invitation-only registration** | An Auth database trigger validates and consumes a hashed invitation atomically, including direct Auth API calls. |
-| 💬 | **Conversations** | Paginated feeds, replies, likes, private bookmarks and distinct repost/share actions. |
-| 🔁 | **Community reposts** | Current members can repost community roots. Profiles recheck viewer/actor membership and source visibility; owners can undo after leaving. Replies are excluded. |
-| 👥 | **Communities** | Create a community, join one, publish to its feed and browse its members. Owners can edit its description. |
-| 🪪 | **Profiles** | Onboarding, avatars, searchable profiles, follow counts/lists, and posts/replies tabs. |
-| 🎞️ | **Rich posts** | Searchable emoji, 14 bundled animated reaction GIFs, personal uploads, four-image attachments with alt text and a keyboard viewer, readable links, automatic page previews and YouTube/Spotify embeds. No GIF provider API key. |
-| 🔔 | **Activity** | Durable reply, like and follow notifications, category filters, explicit read controls and an unread badge. |
-| 🔁 | **Following** | Chronological personal originals and attributed reposts, with stable snapshot/cursor pagination. |
-| 📋 | **Private Lists** | Curate accounts independently of following, manage members and browse their personal posts/reposts in a private paginated timeline. |
-| 🔎 | **Saved Searches** | Save a query with its Posts, People or Communities tab, rerun it from More, and remove it. Case/whitespace duplicates share one record per owner/tab. |
-| 💼 | **Jobs** | Owner draft/publish/edit/close flows, search/filter pages, private saves and HTTPS application links to external sites. |
-| 📝 | **Articles** | Private text drafts, preview, publish and versioned editing with stable reader URLs. |
-| 📄 | **Text drafts** | Explicitly save composer text, resume from a private library, and clear the saved draft only after successful publication. Attachments remain session-only. |
-| ⚙️ | **Preferences** | Private reduced-motion, default feed and notification category settings; explicit URL filters take precedence. |
-| 📊 | **Creator analytics** | Counts from recorded owned posts, likes, replies, reposts and current followers, with optional post-date filtering. |
-| 📅 | **Community events** | Current members browse events and external meeting links, set private RSVP, and manage their own events. |
-| 🛡️ | **Database-enforced ownership** | Verified Auth identities and transaction-local roles preserve RLS through the Drizzle connection. |
-| 📱 | **One responsive layout** | Three columns on desktop, compact navigation on smaller screens and a mobile bottom bar. |
-| 🖼️ | **Useful error states** | Themed illustrations, retry actions and `Retry-After` countdowns for rate limits and service failures. |
+| Feature | How it works |
+| --- | --- |
+| **Invitation-only registration** | An Auth database trigger validates and consumes a hashed invitation atomically, including direct Auth API calls. |
+| **Conversations** | Paginated feeds, replies, likes, private bookmarks and distinct repost/share actions. |
+| **Community reposts** | Current members can repost community roots. Profiles recheck viewer/actor membership and source visibility; owners can undo after leaving. Replies are excluded. |
+| **Communities** | Create a community, join one, publish to its feed and browse its members. Owners can edit its description. |
+| **Profiles** | Onboarding, avatars, searchable profiles, follow counts/lists, and posts/replies tabs. |
+| **Rich posts** | Searchable emoji, 14 bundled animated reaction GIFs, personal uploads, four-image attachments with alt text and a keyboard viewer, readable links, automatic page previews and YouTube/Spotify embeds. No GIF provider API key. |
+| **Activity** | Durable reply, like and follow notifications, category filters, explicit read controls and an unread badge. |
+| **Following** | Chronological personal originals and attributed reposts, with stable snapshot/cursor pagination. |
+| **Private Lists** | Curate accounts independently of following, manage members and browse their personal posts/reposts in a private paginated timeline. |
+| **Saved Searches** | Save a query with its Posts, People or Communities tab, rerun it from More, and remove it. Case/whitespace duplicates share one record per owner/tab. |
+| **Jobs** | Owner draft/publish/edit/close flows, search/filter pages, private saves and HTTPS application links to external sites. |
+| **Articles** | Private text drafts, preview, publish and versioned editing with stable reader URLs. |
+| **Text drafts** | Explicitly save composer text, resume from a private library, and clear the saved draft only after successful publication. Attachments remain session-only. |
+| **Preferences** | Private reduced-motion, default feed and notification category settings; explicit URL filters take precedence. |
+| **Creator analytics** | Counts from recorded owned posts, likes, replies, reposts and current followers, with optional post-date filtering. |
+| **Community events** | Current members browse events and external meeting links, set private RSVP, and manage their own events. |
+| **Database-enforced ownership** | Verified Auth identities and transaction-local roles preserve RLS through the Drizzle connection. |
+| **One responsive layout** | Three columns on desktop, compact navigation on smaller screens and a mobile bottom bar. |
+| **Useful error states** | Themed illustrations, retry actions and `Retry-After` countdowns for rate limits and service failures. |
 
 ## Install
 
@@ -144,6 +153,13 @@ Email confirmation uses Supabase's built-in provider and PKCE. Open the link in
 the browser used to sign up; when confirming elsewhere, sign in manually.
 Delivery and rate limits are those of the configured Supabase email provider.
 
+## Stack
+
+React 19, TanStack Router and Vite for the browser. Tailwind and shadcn/Radix
+primitives for controls. Bun for the API and package management. Drizzle and
+postgres-js for SQL, Supabase for Auth, Postgres and Storage. Emoji Mart loads
+on demand; YouTube and Spotify use native embeds instead of player SDKs.
+
 ## How it works
 
 ```text
@@ -155,14 +171,14 @@ browser ──▶ React + TanStack Router       navigation, forms, responsive UI
                     └─▶ Supabase Postgres
 ```
 
-Vite proxies `/api` to port 3001 in development. In production, one Cloudflare
-Worker serves the built frontend and the same API. Postgres is reached through
-Hyperdrive, because Workers cannot verify Supabase's private database CA. The
-Hyperdrive origin is Supabase's session pooler on port 5432: Hyperdrive pools
-connections itself, and the transaction pooler answers it with
+Vite proxies `/api` to port 3001 in development. The app is built to run as one
+Cloudflare Worker that serves the built frontend and the same API, with Postgres
+reached through Hyperdrive, because Workers cannot verify Supabase's private
+database CA. It is not deployed at the moment; see [deployment](docs/deployment.md).
+The Hyperdrive origin must be Supabase's session pooler on port 5432: Hyperdrive
+pools connections itself, and the transaction pooler answers it with
 `58000 Tried to recycle a connection still in a transaction`.
-A static-only host is not sufficient for this architecture. See
-[deployment](docs/deployment.md).
+A static-only host is not sufficient for this architecture.
 
 SQL migrations are the source of truth for schema, policies and Auth triggers.
 Drizzle models provide typed queries; do not replace the migrations with
@@ -180,14 +196,22 @@ Storage objects are public for rendering, while upload/delete policies restrict
 writes to the owner's UUID folder. Avatars accept JPEG, PNG or WebP up to 5 MB;
 the GIF library accepts GIF files up to 5 MB.
 
-## Stack
+## Project layout
 
-React 19, TanStack Router and Vite for the browser. Tailwind and shadcn/Radix
-primitives for controls. Bun for the API and package management. Drizzle and
-postgres-js for SQL, Supabase for Auth, Postgres and Storage. Emoji Mart loads
-on demand; YouTube and Spotify use native embeds instead of player SDKs.
+```text
+src/        React UI, TanStack Router routes and pages
+server/     Authenticated JSON API and Drizzle queries
+shared/     Response contracts used by both sides
+worker/     Cloudflare Worker entry point
+supabase/   SQL migrations, email templates and local config
+scripts/    Dev process, invitations and database checks
+tests/      PGlite database, RLS, API and UI helper tests
+e2e/        Playwright smoke test
+public/     Static assets and the bundled GIF catalog
+docs/       Deployment, architecture, specs and plans
+```
 
-## Develop
+## Development
 
 ```sh
 bun run dev          # Vite + Bun API
@@ -196,7 +220,7 @@ bun run lint         # Biome, lint only (no formatter)
 bun test             # PGlite database/RLS/API tests and UI helper tests
 bun run test:e2e     # Playwright smoke test (once: bunx playwright install chromium)
 bun run build
-bun run start        # Production server at http://127.0.0.1:3001
+bun run start        # Bun server for the built app at http://127.0.0.1:3001
 bun run db:check      # Live feature-table, RLS/policy and read-grant check
 bun run db:studio    # Operator database inspection
 ```
@@ -205,10 +229,10 @@ Tests execute the actual SQL migrations in PGlite and exercise invitation
 consumption, row ownership, pooled identities, Storage policies, API queries,
 media URL parsing and error classification.
 
-Before deployment, apply migrations and set the Supabase Auth Site URL and
-redirect allow list to the Worker origin (`https://<origin>/auth/confirm`).
-`supabase/config.toml` keeps the local development URLs. The app is not
-deployed at the moment; pushing to `main` only runs CI. See [deployment](docs/deployment.md) and
+The app is not deployed at the moment, and pushing to `main` deploys nothing.
+`supabase/config.toml` keeps only the local development URLs. Before any
+deployment, apply migrations and set the Supabase Auth Site URL and redirect
+allow list to the Worker origin (`https://<origin>/auth/confirm`). See [deployment](docs/deployment.md) and
 [architecture and migration notes](docs/supabase-migration.md).
 
 ## Current boundaries
@@ -249,11 +273,28 @@ and [validation record](docs/design/2026-10-01-implementation-review.md).
 The sidebar expansion is described in the [feature plan](docs/plans/2026-10-01-lists-and-saved-searches.md)
 and [validation record](docs/design/2026-10-01-sidebar-expansion-review.md).
 
-## License
+## Credits
 
-MIT — see [LICENSE](LICENSE). Interface icons use the MIT-licensed
+Interface icons use the MIT-licensed
 [Pixelarticons](https://github.com/halfmage/pixelarticons) library. Active illustrations
 are native pixel UI components; retained legacy unDraw assets have attribution in
 [the illustration notes](src/assets/illustrations/README.md).
 Bundled Google Noto Emoji animations use **CC BY 4.0**, independently of the app's
 MIT license; sources, credits and license text are in [the GIF catalog notes](public/gifs/README.md).
+
+## Contributing
+
+Small, focused fixes are welcome; open an issue before building anything
+substantial.
+
+- [**Contributing guide**](CONTRIBUTING.md): setup, checks, commits, pull requests
+- [**Code of conduct**](CODE_OF_CONDUCT.md): how we treat each other here
+- [**Security policy**](SECURITY.md): how to report a vulnerability privately
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+<div align="center">
+<sub>Built by <a href="https://github.com/burakboduroglu">Burak Boduroğlu</a></sub>
+</div>
