@@ -22,7 +22,7 @@ import { clearComposerDraftsForAccount, hasComposerDraftsForAccount } from "./li
 import { FollowListPage } from "./components/follow-list";
 import { useContentLoading } from "./components/loading";
 import { useState, useEffect } from "react";
-import { createRootRoute, createRoute, createRouter, Outlet, Link, redirect, useRouter, useRouterState } from "@tanstack/react-router";
+import { createRootRoute, createRoute, createRouter, Outlet, Link, redirect, useRouterState } from "@tanstack/react-router";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { api } from "./lib/api";
 import { supabase } from "./lib/supabase";

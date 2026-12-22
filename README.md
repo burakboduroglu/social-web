@@ -192,7 +192,9 @@ on demand; YouTube and Spotify use native embeds instead of player SDKs.
 ```sh
 bun run dev          # Vite + Bun API
 bun run typecheck
+bun run lint         # Biome, lint only (no formatter)
 bun test             # PGlite database/RLS/API tests and UI helper tests
+bun run test:e2e     # Playwright smoke test (once: bunx playwright install chromium)
 bun run build
 bun run start        # Production server at http://127.0.0.1:3001
 bun run db:check      # Live feature-table, RLS/policy and read-grant check

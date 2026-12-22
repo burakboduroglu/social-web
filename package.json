@@ -11,7 +11,9 @@
     "build": "bun run typecheck && vite build",
     "start": "bun server/index.ts --production",
     "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
     "test": "bun test",
+    "test:e2e": "playwright test",
     "db:check": "bun scripts/db-check.ts",
     "db:studio": "bun --bun x drizzle-kit studio",
     "db:invite": "bun scripts/create-invite.ts",
@@ -38,7 +40,9 @@
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@electric-sql/pglite": "^0.5.8",
+    "@playwright/test": "1.66.1",
     "@types/bun": "^1.4.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.0.0",

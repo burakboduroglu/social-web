@@ -1,0 +1,3 @@
+[test]
+# Playwright specs in e2e/ run through `bun run test:e2e`, not `bun test`.
+pathIgnorePatterns = ["e2e/**"]

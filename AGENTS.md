@@ -6,7 +6,9 @@ Invite-only social app: React 19 + TanStack Router in `src/`, Bun API in `server
 
 - Dev: `bun run dev` (web `127.0.0.1:5173`, API `127.0.0.1:3001`)
 - Typecheck: `bun run typecheck`
+- Lint: `bun run lint` (Biome, lint only)
 - Tests: `bun test`
+- E2E smoke: `bun run test:e2e` (Playwright in `e2e/`, no Supabase needed)
 - Live DB/RLS check: `bun run db:check`
 - Create invite: `bun run db:invite [days] [uses]`
 - Build: `bun run build`
