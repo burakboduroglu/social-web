@@ -207,8 +207,8 @@ media URL parsing and error classification.
 
 Before deployment, apply migrations and set the Supabase Auth Site URL and
 redirect allow list to the Worker origin (`https://<origin>/auth/confirm`).
-`supabase/config.toml` keeps the local development URLs. Pushing to `main`
-runs the checks and deploys. See [deployment](docs/deployment.md) and
+`supabase/config.toml` keeps the local development URLs. The app is not
+deployed at the moment; pushing to `main` only runs CI. See [deployment](docs/deployment.md) and
 [architecture and migration notes](docs/supabase-migration.md).
 
 ## Current boundaries
